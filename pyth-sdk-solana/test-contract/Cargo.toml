@@ -12,7 +12,7 @@ no-entrypoint = []
 pyth-sdk-solana = { path = "../", version = "0.10.6" }
 solana-program = ">= 1.10"
 bytemuck = "1.7.2"
-borsh = "0.10.3"
+borsh = "1.5.1"
 borsh-derive = "0.10.3"
 
 [dev-dependencies]
