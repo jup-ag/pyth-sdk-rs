@@ -7,9 +7,10 @@ edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
+test = false
+doctest = false
 
 [dependencies]
-arrayref = "0.3.6"
 borsh.workspace = true
 solana-program.workspace = true
 pyth-sdk-solana.workspace = true

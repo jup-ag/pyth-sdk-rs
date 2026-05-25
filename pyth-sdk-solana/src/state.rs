@@ -16,8 +16,8 @@ use pyth_sdk::{
     PriceIdentifier,
     UnixTimestamp,
 };
-use solana_program::clock::Clock;
-use solana_program::pubkey::Pubkey;
+use solana_address::Address;
+use solana_clock::Clock;
 use std::cmp::min;
 use std::mem::size_of;
 
@@ -159,8 +159,8 @@ pub struct MappingAccount {
     pub num:      u32,
     pub unused:   u32,
     /// next mapping account (if any)
-    pub next:     Pubkey,
-    pub products: [Pubkey; MAP_TABLE_SIZE],
+    pub next:     Address,
+    pub products: [Address; MAP_TABLE_SIZE],
 }
 
 #[cfg(target_endian = "little")]
@@ -185,13 +185,13 @@ pub struct ProductAccount {
     /// price account size
     pub size:   u32,
     /// first price account in list
-    pub px_acc: Pubkey,
+    pub px_acc: Address,
     /// key/value pairs of reference attr.
     pub attr:   [u8; PROD_ATTR_SIZE],
 }
 
 impl ProductAccount {
-    pub fn iter(&self) -> AttributeIter {
+    pub fn iter(&self) -> AttributeIter<'_> {
         AttributeIter {
             attrs: &self.attr[..min(
                 (self.size as usize).saturating_sub(PROD_HDR_SIZE),
@@ -256,7 +256,7 @@ pub struct PriceInfo {
 #[repr(C)]
 pub struct PriceComp {
     /// key of contributing publisher
-    pub publisher: Pubkey,
+    pub publisher: Address,
     /// the price used to compute the current aggregate price
     pub agg:       PriceInfo,
     /// The publisher's latest price. This price will be incorporated into the aggregate price
@@ -329,9 +329,9 @@ where
     /// space for future derived values
     pub drv4:           u32,
     /// product account key
-    pub prod:           Pubkey,
+    pub prod:           Address,
     /// next Price account in linked list
-    pub next:           Pubkey,
+    pub next:           Address,
     /// valid slot of previous update
     pub prev_slot:      u64,
     /// aggregate price of previous update with TRADING status
@@ -473,7 +473,7 @@ where
         None
     }
 
-    pub fn to_price_feed(&self, price_key: &Pubkey) -> PriceFeed {
+    pub fn to_price_feed(&self, price_key: &Address) -> PriceFeed {
         let status = self.agg.status;
 
         let price = match status {
@@ -602,8 +602,8 @@ mod test {
         Price,
         PriceFeed,
     };
-    use solana_program::clock::Clock;
-    use solana_program::pubkey::Pubkey;
+    use solana_address::Address;
+    use solana_clock::Clock;
 
     use crate::state::{
         PROD_ACCT_SIZE,
@@ -642,7 +642,7 @@ mod test {
             ..Default::default()
         };
 
-        let pubkey = Pubkey::new_from_array([3; 32]);
+        let pubkey = Address::new_from_array([3; 32]);
         let price_feed = price_account.to_price_feed(&pubkey);
 
         assert_eq!(
@@ -690,7 +690,7 @@ mod test {
             ..Default::default()
         };
 
-        let pubkey = Pubkey::new_from_array([3; 32]);
+        let pubkey = Address::new_from_array([3; 32]);
         let price_feed = price_account.to_price_feed(&pubkey);
 
         assert_eq!(
@@ -859,8 +859,8 @@ mod test {
             pub drv2:           u8,
             pub drv3:           u16,
             pub drv4:           u32,
-            pub prod:           Pubkey,
-            pub next:           Pubkey,
+            pub prod:           Address,
+            pub next:           Address,
             pub prev_slot:      u64,
             pub prev_price:     i64,
             pub prev_conf:      u64,
@@ -896,8 +896,8 @@ mod test {
             drv2:           14,
             drv3:           15,
             drv4:           16,
-            prod:           Pubkey::new_from_array([1; 32]),
-            next:           Pubkey::new_from_array([2; 32]),
+            prod:           Address::new_from_array([1; 32]),
+            next:           Address::new_from_array([2; 32]),
             prev_slot:      19,
             prev_price:     20,
             prev_conf:      21,
@@ -938,8 +938,8 @@ mod test {
             drv2:           14,
             drv3:           15,
             drv4:           16,
-            prod:           Pubkey::new_from_array([1; 32]),
-            next:           Pubkey::new_from_array([2; 32]),
+            prod:           Address::new_from_array([1; 32]),
+            next:           Address::new_from_array([2; 32]),
             prev_slot:      19,
             prev_price:     20,
             prev_conf:      21,
@@ -982,7 +982,7 @@ mod test {
             ver:    2,
             atype:  super::AccountType::Product as u32,
             size:   PROD_HDR_SIZE as u32 + 10,
-            px_acc: Pubkey::new_from_array([3; 32]),
+            px_acc: Address::new_from_array([3; 32]),
             attr:   [0; super::PROD_ATTR_SIZE],
         };
 

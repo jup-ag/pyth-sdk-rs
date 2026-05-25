@@ -7,12 +7,12 @@ pub use self::error::PythError;
 mod error;
 pub mod state;
 
-use solana_program::account_info::{
+use solana_account_info::{
     Account,
     AccountInfo,
     IntoAccountInfo,
 };
-use solana_program::pubkey::Pubkey;
+use solana_address::Address;
 
 use state::{
     load_price_account,
@@ -43,7 +43,7 @@ pub fn load_price_feed_from_account_info(
 /// It is a helper function which constructs Account Info when reading Account in clients.
 #[deprecated(note = "solana-specific, use SolanaPriceAccount::account_to_feed instead.")]
 pub fn load_price_feed_from_account(
-    price_key: &Pubkey,
+    price_key: &Address,
     price_account: &mut impl Account,
 ) -> Result<PriceFeed, PythError> {
     SolanaPriceAccount::account_to_feed(price_key, price_account)
@@ -64,7 +64,7 @@ where
     }
 
     pub fn account_to_feed(
-        price_key: &Pubkey,
+        price_key: &Address,
         price_account: &mut impl Account,
     ) -> Result<PriceFeed, PythError> {
         let price_account_info = (price_key, price_account).into_account_info();

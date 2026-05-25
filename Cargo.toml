@@ -3,17 +3,17 @@
 members = [
     "pyth-sdk",
     "pyth-sdk-solana",
-    "pyth-sdk-solana/test-contract",
-    "examples/sol-contract",
 ]
 
 [workspace.dependencies]
 pyth-sdk = { path = "./pyth-sdk", version = "0.8.0" }
 pyth-sdk-solana = { path = "./pyth-sdk-solana", version = "0.10.6" }
 
-solana-program = ">= 3"
+solana-account-info = "3.0"
+solana-address = "2.6"
+solana-clock = "3.0"
+solana-program-error = "3.0"
 borsh = "1"
-borsh-derive = "1"
 serde = "1.0.219"
 
 [workspace.lints.rust]

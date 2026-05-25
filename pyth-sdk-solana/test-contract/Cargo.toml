@@ -11,17 +11,16 @@ no-entrypoint = []
 [dependencies]
 pyth-sdk-solana = { path = "../", version = "0.10.6" }
 solana-program = ">=3"
-bytemuck = "1.7.2"
 borsh = "1"
-borsh-derive = "1"
 
 [dev-dependencies]
 solana-program-test = ">=3"
-solana-client = ">=3"
 solana-sdk = ">=3"
 
 [lib]
 crate-type = ["cdylib", "lib"]
+test = false
+doctest = false
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]

@@ -676,7 +676,6 @@ mod test {
         .unwrap()
     }
 
-
     #[test]
     fn test_normalize() {
         fn succeeds(price1: Price, expected: Price) {
@@ -1921,7 +1920,6 @@ mod test {
             pc(0, MAX_PD_V_U64 / 2, -9),
         );
 
-
         // Test with combinations of (in)exact fractions + (un)normalized ys; making pre_add_expo
         // very small to abstract away scaling error exact fraction, normalized ys --> exact
         // result
@@ -1986,7 +1984,6 @@ mod test {
             -18,
             pc(-267_912_188_120_944_640, 0, -18),
         );
-
 
         // test w confidence (same at both endpoints)--expect linear change btwn x1 and x2 and
         // growth in conf as distance from interval [x1, x2] increases

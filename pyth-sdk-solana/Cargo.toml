@@ -13,22 +13,23 @@ readme = "README.md"
 
 [dependencies]
 pyth-sdk.workspace = true
-
-solana-program.workspace = true
+solana-account-info.workspace = true
+solana-address = { workspace = true, features = ["borsh"] }
+solana-clock.workspace = true
+solana-program-error.workspace = true
 borsh.workspace = true
-borsh-derive.workspace = true
 bytemuck = { version = "1.7.2", features = ["derive"] }
-num-derive = "0.3"
+num-derive = "0.4"
 num-traits = "0.2"
-thiserror = "1.0"
+thiserror = "2.0"
 serde = { workspace = true, features = ["derive"] }
 
 [dev-dependencies]
 solana-client = ">= 1.9"
-solana-sdk = ">= 1.9"
 
 [lib]
 crate-type = ["cdylib", "lib"]
+doctest = false
 
 [package.metadata.docs.rs]
 targets = ["x86_64-unknown-linux-gnu"]

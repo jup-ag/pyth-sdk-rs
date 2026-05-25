@@ -121,7 +121,6 @@ impl PriceFeed {
         }
     }
 
-
     /// Get the "unchecked" price and confidence interval as fixed-point numbers of the form
     /// a * 10^e along with its publish time.
     ///
@@ -134,7 +133,6 @@ impl PriceFeed {
     pub fn get_price_unchecked(&self) -> Price {
         self.price
     }
-
 
     /// Get the "unchecked" exponentially-weighted moving average (EMA) price and a confidence
     /// interval on the result along with its publish time.
